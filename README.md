@@ -36,13 +36,13 @@ This is not a CRUD demo. It had to solve real engineering problems: money correc
 
 ### Landing Page
 
-![Landing page hero](screenshot/landing-page/hero.png)
+![Landing page hero](screenshot/ui/landing-page/hero.png)
 
 ### Sign up and Login
 
 | Sign up | Login |
 | :---: | :---: |
-| ![Sign up page](screenshot/landing-page/signup.png) | ![Login page](screenshot/landing-page/login.png) |
+| ![Sign up page](screenshot/ui/landing-page/signup.png) | ![Login page](screenshot/ui/landing-page/login.png) |
 
 ## Engineering Highlights
 
@@ -349,8 +349,8 @@ ScripVector is a learning project. No real money is involved and nothing here is
 
 ## Author
 
-**Your Name** — City, India
-GitHub [@your-username](https://github.com/imjay05) · LinkedIn · your-email@example.com
+**Jay Shelke** — Pune, India
+GitHub [@imjay05](https://github.com/imjay05) 
 
 ## Acknowledgements
 
