@@ -14,15 +14,17 @@ public class WalletService {
 
     /** Returns false if balance is not enough. */
     public boolean debit(String userId, long paise) {
-        Query q = Query.query(Criteria.where("id").is(userId).and("walletBalancePaise").gte(paise));
-        return mongo
-                .updateFirst(q, new Update().inc("walletBalancePaise", -paise), User.class)
-                .getModifiedCount() == 1;
+        Query q = Query.query(Criteria.where("id")
+                       .is(userId)
+                       .and("walletBalancePaise")
+                       .gte(paise));
+
+        return mongo.updateFirst(q, new Update().inc("walletBalancePaise", -paise), User.class)
+                    .getModifiedCount() == 1;
     }
 
     public void credit(String userId, long paise) {
-        mongo.updateFirst(Query.query(Criteria.where("id").is(userId)),
-                new Update().inc("walletBalancePaise", paise), User.class);
+        mongo.updateFirst(Query.query(Criteria.where("id").is(userId)), new Update().inc("walletBalancePaise", paise), User.class);
     }
 
     public long balance(String userId) {

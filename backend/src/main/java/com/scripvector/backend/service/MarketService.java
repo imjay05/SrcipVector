@@ -67,16 +67,16 @@ public class MarketService {
 
     public List<Quote> all() {
         return SYMBOLS.stream()
-                .map(latest::get)
-                .filter(Objects::nonNull)
-                .toList();
+                      .map(latest::get)
+                      .filter(Objects::nonNull)
+                      .toList();
     }
 
     public Quote latest(String symbol) {
         return latest.get(symbol);
     }
 
-    /** Price used for trading. Throws if symbol unknown or price is stale. */
+    // Price used for trading. Throws if symbol unknown or price is stale. 
     public Quote tradablePrice(String symbol) {
         if (!SYMBOLS.contains(symbol)) {
             throw new ApiException(404, "Unknown symbol: " + symbol);
@@ -92,10 +92,9 @@ public class MarketService {
 
     @SuppressWarnings("unchecked")
     private Quote fetch(String symbol) {
-        Map<String, Object> body = http.get()
-                                            .uri("https://query1.finance.yahoo.com/v8/finance/chart/{s}.NS?interval=1m&range=1d", symbol)
-                                            .retrieve()
-                                            .body(Map.class);
+        Map<String, Object> body = http.get().uri("https://query1.finance.yahoo.com/v8/finance/chart/{s}.NS?interval=1m&range=1d", symbol)
+                                             .retrieve()
+                                             .body(Map.class);
 
         Map<String, Object> chart = (Map<String, Object>) body.get("chart");
         List<Map<String, Object>> result = (List<Map<String, Object>>) chart.get("result");

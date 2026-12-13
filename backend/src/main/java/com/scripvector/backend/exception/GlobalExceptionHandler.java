@@ -16,24 +16,33 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<Map<String, String>> api(ApiException e) {
-        return ResponseEntity.status(e.getStatus()).body(Map.of("message", e.getMessage()));
+        return ResponseEntity.status(e.getStatus())
+                             .body(Map.of("message", e.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> validation(MethodArgumentNotValidException e) {
-        String msg = e.getBindingResult().getFieldErrors().stream().findFirst()
-                .map(f -> f.getField() + " " + f.getDefaultMessage()).orElse("Invalid request");
-        return ResponseEntity.badRequest().body(Map.of("message", msg));
+        String msg = e.getBindingResult()
+                      .getFieldErrors()
+                      .stream()
+                      .findFirst()
+                      .map(f -> f.getField() + " " + f.getDefaultMessage())
+                      .orElse("Invalid request");
+        
+                      return ResponseEntity.badRequest()
+                             .body(Map.of("message", msg));
     }
 
     @ExceptionHandler(DuplicateKeyException.class)
     public ResponseEntity<Map<String, String>> duplicate(DuplicateKeyException e) {
-        return ResponseEntity.status(409).body(Map.of("message", "Already exists"));
+        return ResponseEntity.status(409)
+                             .body(Map.of("message", "Already exists"));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> other(Exception e) {
         log.error("Unhandled error", e);
-        return ResponseEntity.status(500).body(Map.of("message", "Internal server error"));
+        return ResponseEntity.status(500)
+                             .body(Map.of("message", "Internal server error"));
     }
 }
