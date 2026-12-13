@@ -1,0 +1,239 @@
+.item p {
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.item-info {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1250px) {
+  .indices-container { 
+    flex-basis: 36%; 
+    padding: 10px 14px; 
+  }
+  .menu-container { 
+    flex-basis: 64%; 
+    padding: 10px 14px; 
+    flex-wrap: nowrap; 
+  }
+  .watchlist-container { 
+    flex-basis: 36%; 
+  }
+  .content { 
+    flex-basis: 64%; 
+  }
+  .menus li { 
+    margin-right: 18px; 
+  }
+  .profile { 
+    margin-left: 12px; 
+  }
+  .profile .username { 
+    display: none; 
+  }
+  .brand-name { 
+    font-size: 1.1rem; 
+  }
+  .index-points.wallet { 
+    padding: 4px 10px; 
+  }
+}
+
+/* ---------- tablet + mobile (same layout) ---------- */
+@media (max-width: 1000px) {
+  .topbar-container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand profile"
+      "wallet wallet";
+    align-items: center;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .menu-container,
+  .menus {
+    display: contents;
+  }
+
+  /* nav ab hamburger dropdown mein hai */
+  .menus ul,
+  .menus hr {
+    display: none;
+  }
+
+  .menu-brand {
+    grid-area: brand;
+    padding: 8px 14px;
+  }
+
+  .menu-actions {
+    grid-area: profile;
+    padding: 8px 14px;
+  }
+
+  .menu-toggle-wrap {
+    display: block;
+  }
+
+  .profile {
+    margin: 0;
+    padding: 0;
+  }
+
+  .profile .avatar {
+    margin-right: 0;
+  }
+
+  .profile-dropdown {
+    top: 44px;
+    right: 0;
+    min-width: 220px;
+  }
+
+  .indices-container {
+    grid-area: wallet;
+    height: auto;
+    padding: 7px 14px 10px;
+    border-right: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .dashboard-container {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+  }
+
+  .content {
+    flex-basis: auto;
+    height: auto;
+    overflow: visible;
+    padding: 16px;
+  }
+
+  /* watchlist ab alag page hai */
+  .watchlist-container {
+    flex-basis: auto;
+    height: auto;
+    min-height: 60vh;
+    overflow: visible;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .search-container {
+    position: static;
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* touch + tablet: Buy button hamesha visible */
+  .list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .list li .item {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .list li:hover { 
+    background: transparent; 
+  }
+
+  .list li:hover .item-info { 
+    visibility: visible; 
+  }
+
+  .list li > .actions {
+    position: static;
+    transform: none;
+    display: flex;
+  }
+
+  .order-table { 
+    overflow-x: auto; 
+  }
+
+  .order-table table { 
+    min-width: 720px; 
+  }
+}
+
+@media (max-width: 700px) {
+  .brand-logo { 
+    height: 34px; 
+  }
+  .brand-name { 
+    font-size: 1.05rem; 
+  }
+
+  .username h6 { 
+    font-size: 1.25rem; 
+  }
+  .title { 
+    font-size: 1.1rem; 
+  }
+
+  .section { 
+    padding: 14px 16px; 
+  }
+  .section .data {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+
+  .data hr { 
+    display: none; 
+  }
+  .data .first h3 { 
+    font-size: 1.8rem; 
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .col { 
+    flex-basis: 100% !important; 
+    width: 100%; 
+  }
+
+  .col h5 { 
+    font-size: 1.4rem; 
+  }
+
+  .table { 
+    padding: 18px; 
+  }
+
+  .order-window {
+    width: 100%;
+    min-width: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .ow-header { 
+    border-radius: 12px 12px 0 0; 
+  }
+
+  .auth-card {
+    width: 92%;
+    max-width: 380px;
+    padding: 28px 22px;
+  }
+}

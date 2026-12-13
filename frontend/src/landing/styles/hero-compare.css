@@ -1,0 +1,76 @@
+.hc-head { 
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between; 
+  margin-bottom: 0.5em; 
+}
+
+.hc-tag { 
+  font-size: 0.8em; 
+  color: #7a869f; 
+}
+
+.hc-svg { 
+  display: block; 
+  width: 100%; 
+  height: 5em; 
+  overflow: visible; 
+}
+
+.hc-zero {
+  stroke: #d8dfee;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.hc-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hcDraw 7s ease-in-out infinite;
+}
+
+@keyframes hcDraw {
+  0% { 
+    stroke-dashoffset: 1; 
+    opacity: 1; 
+  }
+  45%, 88% { 
+    stroke-dashoffset: 0; 
+    opacity: 1; 
+  }
+  100% { 
+    stroke-dashoffset: 0; 
+    opacity: 0; 
+  }
+}
+
+.hc-legend { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 0.4em 1.1em; 
+  margin-top: 0.6em; 
+  font-size: 0.85em; 
+  font-weight: 600; 
+}
+
+.hc-legend span { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.4em; 
+}
+
+.hc-legend i { 
+  width: 0.7em; 
+  height: 0.7em; 
+  border-radius: 50%; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-line { stroke-dashoffset: 0; }
+}

@@ -1,0 +1,112 @@
+.title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 2%;
+}
+
+.order-table {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.order-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-table tr {
+  border-top: 1px solid #f1f1f1;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.order-table th {
+  background: #f6f8fc;
+  text-align: right;
+  padding: 15px 10px;
+  color: rgb(145, 145, 145);
+  font-weight: 400;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.order-table td {
+  padding: 10px 10px;
+  text-align: right;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: rgb(73, 73, 73);
+  white-space: nowrap;
+}
+
+.order-table tr th:first-child,
+.order-table tr td:first-child { 
+  text-align: left; 
+}
+
+.order-table td.profit { 
+  color: var(--green); 
+}
+
+.order-table td.loss { 
+  color: var(--red); 
+}
+
+.buy-tag,
+.sell-tag {
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.buy-tag { 
+  background: #e3edff; 
+  color: var(--blue); 
+}
+
+.sell-tag { 
+  background: #fde8ea; 
+  color: var(--red); 
+}
+
+.holding-sell {
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.holding-sell:hover { 
+  background: #e2525d; 
+}
+
+.orders {
+  width: 100%;
+  height: 70vh;
+}
+
+.no-orders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.no-orders p {
+  color: rgb(173, 173, 173);
+  font-size: 1rem;
+  font-weight: 300;
+  margin-bottom: 14px;
+}
+
+.no-orders .btn { 
+  background: var(--blue); 
+}

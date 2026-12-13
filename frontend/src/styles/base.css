@@ -1,0 +1,189 @@
+:root {
+  --navy: #0b2a6f;
+  --blue: #1f5fd6;
+  --green: #2ea043;
+  --red: #d32f3c;
+  --bg: #eef2f9;
+  --border: #dde4f0;
+  --text: #2b3445;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--text);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+ul {
+  list-style-type: none;
+}
+
+hr {
+  border: none;
+  border-left: 0.8px solid rgb(243, 242, 242);
+  height: 30px;
+}
+
+.dashboard-container {
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  flex-basis: 68%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 3% 2%;
+}
+
+.list-empty {
+  padding: 20px;
+  text-align: center;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.up { 
+  color: var(--green); 
+}
+
+.down { 
+  color: var(--red); 
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 2px;
+  color: #fff;
+  margin: 2px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-green { 
+  background: var(--green); 
+}
+
+.btn-green:hover { 
+  background: #4cc063; 
+}
+
+.btn-blue { 
+  background: var(--blue); 
+}
+
+.btn-blue:hover { 
+  background: #4b82ee; 
+}
+
+.btn-grey { 
+  background: #d4d4d4; 
+  color: #666; 
+}
+
+.btn-grey:hover { 
+  background: #9b9b9b; 
+  color: #fff; 
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5%;
+}
+
+.col {
+  flex-basis: 33%;
+  text-align: left;
+}
+
+.col h5 {
+  font-size: 1.8rem;
+  color: rgb(71, 71, 71);
+  font-weight: 300;
+}
+
+.col h5.profit { 
+  color: var(--green); 
+}
+
+.col h5.loss { 
+  color: var(--red); 
+}
+
+.col p {
+  font-size: 0.8rem;
+  color: rgb(153, 153, 153);
+  font-weight: 300;
+  margin-top: 2%;
+}
+
+.col > span {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2%;
+}
+
+.col > span p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.ow-error,
+.ow-success {
+  font-size: 0.8rem;
+  padding: 7px 10px;
+  margin: 8px 0;
+  border-radius: 3px;
+}
+
+.ow-error { 
+  background: #fde8e8; 
+  color: #c0392b; 
+}
+
+.ow-success { 
+  background: #e3f6e8; 
+  color: #2e9e4f; 
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+a.menu-brand,
+a.auth-brand {
+  text-decoration: none;
+}

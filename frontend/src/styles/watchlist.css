@@ -1,0 +1,152 @@
+.watchlist-container {
+  flex-basis: 32%;
+  height: 100%;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  position: relative;
+}
+
+.search-container {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #fff;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  background: #f1f5fb;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+.search-box:focus-within {
+  background: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.12);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  fill: #7a8aa8;
+}
+
+.search-box:focus-within .search-icon { 
+  fill: var(--blue); 
+}
+
+.search {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 11px 0;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.search:focus { 
+  outline: none; 
+}
+
+.counts {
+  margin-left: 8px;
+  font-size: 0.75rem;
+  color: #8a97b2;
+  white-space: nowrap;
+}
+
+.list { 
+  padding-bottom: 12%; 
+}
+
+.list li {
+  border-bottom: 0.8px solid rgb(235, 234, 234);
+  padding: 12px 10px 12px 14px;
+  position: relative;
+}
+
+.list li:hover { 
+  background-color: #eef4ff; 
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 400;
+  font-size: 0.85rem;
+  position: relative;
+}
+
+.item p { 
+  font-weight: 500; 
+}
+
+.item-info {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.item-info > * { 
+  margin-right: 8px; 
+}
+
+.percent {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgb(146, 146, 146);
+}
+
+.actions {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  background: transparent;
+}
+
+.list li:hover > .actions { 
+  display: flex; 
+}
+
+.list li:hover .item-info { 
+  visibility: hidden; 
+}
+
+.actions span button {
+  width: 56px;
+  height: 30px;
+  border-radius: 4px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.buy {
+  background-color: var(--blue);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.8rem;
+  border: 0.7px solid var(--blue);
+}
+
+.buy:hover { 
+  background-color: #4b82ee; 
+}

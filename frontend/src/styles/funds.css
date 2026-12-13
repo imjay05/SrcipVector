@@ -1,0 +1,90 @@
+.table {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5% 8%;
+}
+
+.table .data {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table .data > * { 
+  margin-bottom: 5%; 
+}
+
+.table .data p:first-child {
+  font-size: 1rem;
+  color: rgb(151, 151, 151);
+}
+
+.table hr {
+  border: none;
+  background: #d1d1d1;
+  height: 0.5px;
+  margin-bottom: 5%;
+}
+
+.imp { 
+  font-size: 1.5rem; 
+  color: #313131; 
+}
+
+.colored { 
+  color: var(--blue); 
+}
+
+.fund-title { 
+  font-size: 0.95rem; 
+  color: #555; 
+  margin: 4px 0 10px; 
+}
+
+.fund-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.fund-input span { 
+  color: #888; 
+  margin-right: 6px; 
+}
+
+.fund-input input {
+  flex: 1;
+  border: none;
+  padding: 12px 0;
+  font-size: 1.1rem;
+}
+
+.fund-input input:focus { 
+  outline: none; 
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 14px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.chip:hover { 
+  background: #f1f6ff; 
+  border-color: var(--blue); 
+  color: var(--blue); 
+}
