@@ -6,6 +6,8 @@ import Footer from "./components/Footer";
 
 import "./styles/landing.css";
 import "./styles/hero.css";
+import "./styles/hero-dashboard.css";
+import "./styles/hero-cards.css";
 import "./styles/hero-compare.css";
 
 export default function Landing() {

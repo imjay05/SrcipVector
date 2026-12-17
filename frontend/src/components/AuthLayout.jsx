@@ -40,7 +40,7 @@ const copy = {
   },
   signup: {
     heading: "Start trading in minutes",
-    text: "Create a free account, practice with a virtual wallet and compare stocks side by side. No real money moves.",
+    text: "Create a free account, practice with a virtual wallet and compare stocks side by side.",
   },
 };
 
