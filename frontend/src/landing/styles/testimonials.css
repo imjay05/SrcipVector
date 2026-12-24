@@ -3,8 +3,17 @@
   padding: 85px 0 95px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 0%, #12346a 0%, transparent 65%),
-    linear-gradient(135deg, #071735, #0b2047, #071735);
+    radial-gradient(
+      ellipse at 50% 0%,
+      #12346a 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #071735,
+      #0b2047,
+      #071735
+    );
 }
 
 .feedback-heading {
@@ -72,17 +81,16 @@
   box-sizing: border-box;
   padding: 25px;
   overflow: hidden;
-
   background: linear-gradient(
     145deg,
     rgba(30, 86, 160, 0.48),
     rgba(12, 35, 75, 0.88)
   );
-
   border: 1px solid rgba(91, 150, 230, 0.3);
   border-radius: 17px;
-
-  transition: border-color 0.3s, transform 0.3s;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
 }
 
 .feedback-card:hover {
@@ -94,26 +102,51 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
 }
 
-.feedback-user img {
-  width: 62px;
-  height: 62px;
+.feedback-avatar {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  overflow: hidden;
   border-radius: 50%;
-  object-fit: cover;
   border: 2px solid #5be37d;
-  flex-shrink: 0;
+  box-sizing: border-box;
+  background: #e8edf5;
+}
+
+.feedback-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 35%;
+  border: none;
+  border-radius: 50%;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.feedback-user-info {
+  min-width: 0;
 }
 
 .feedback-user-info h3 {
   color: #fff;
   font-size: 1rem;
+  font-weight: 700;
   margin: 0 0 6px;
 }
 
 .feedback-user-info span {
   color: #b6c9e9;
   font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 .feedback-stars {
@@ -139,7 +172,9 @@
   font-size: 4.5rem;
   font-weight: bold;
   color: rgba(111, 167, 245, 0.35);
+  pointer-events: none;
 }
+
 
 @keyframes feedbackScroll {
   from {
@@ -151,9 +186,23 @@
   }
 }
 
+
 .feedback-marquee:hover .feedback-track {
   animation-play-state: paused;
 }
+
+
+@media (max-width: 900px) {
+  .feedback-card {
+    flex-basis: 300px;
+  }
+  .feedback-avatar {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+  }
+}
+
 
 @media (max-width: 600px) {
   .feedback-section {
@@ -164,15 +213,32 @@
     margin-bottom: 32px;
   }
 
+  .feedback-heading h2 {
+    font-size: 2rem;
+  }
+
   .feedback-card {
     flex-basis: 280px;
     min-height: 245px;
     padding: 22px;
   }
 
-  .feedback-user img {
-    width: 54px;
-    height: 54px;
+  .feedback-avatar {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+  }
+
+  .feedback-user {
+    gap: 11px;
+  }
+
+  .feedback-user-info h3 {
+    font-size: 0.92rem;
+  }
+
+  .feedback-user-info span {
+    font-size: 0.76rem;
   }
 
   .feedback-group {
@@ -183,10 +249,19 @@
   .feedback-track {
     animation-duration: 32s;
   }
+
+  .feedback-comment {
+    font-size: 0.87rem;
+  }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   .feedback-track {
     animation: none;
+  }
+
+  .feedback-card {
+    transition: none;
   }
 }

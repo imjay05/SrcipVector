@@ -1,6 +1,5 @@
 import "../styles/testimonials.css";
 
-
 const REVIEWS = [
   {
     name: "Aarav Mehta",
@@ -43,7 +42,14 @@ function ReviewCard({ review }) {
   return (
     <article className="feedback-card">
       <div className="feedback-user">
-        <img src={review.image} alt={review.name} loading="lazy" />
+
+        <div className="feedback-avatar">
+          <img
+            src={review.image}
+            alt={`${review.name} profile`}
+            loading="lazy"
+          />
+        </div>
 
         <div className="feedback-user-info">
           <h3>{review.name}</h3>
@@ -51,13 +57,17 @@ function ReviewCard({ review }) {
         </div>
       </div>
 
-      <div className="feedback-stars">★★★★★</div>
+      <div className="feedback-stars" aria-label="5 out of 5 stars">
+        ★★★★★
+      </div>
 
       <p className="feedback-comment">
         "{review.comment}"
       </p>
 
-      <span className="feedback-quote">”</span>
+      <span className="feedback-quote" aria-hidden="true">
+        ”
+      </span>
     </article>
   );
 }
@@ -68,29 +78,37 @@ export default function Testimonials() {
 
       <div className="feedback-heading">
         <span>TESTIMONIALS</span>
+
         <h2>
           Feedback that <strong>matters.</strong>
         </h2>
+
         <p>
           Discover what learners appreciate about the
           ScripVector virtual trading experience.
         </p>
-        <small>Illustrative feedback</small>
+
+        <small>Illustrative sample feedback</small>
       </div>
 
       <div className="feedback-marquee">
         <div className="feedback-track">
 
-          {/* First set */}
           <div className="feedback-group">
             {REVIEWS.map((review) => (
-              <ReviewCard key={review.name} review={review} />
+              <ReviewCard
+                key={review.name}
+                review={review}
+              />
             ))}
           </div>
 
           <div className="feedback-group" aria-hidden="true">
             {REVIEWS.map((review) => (
-              <ReviewCard key={`duplicate-${review.name}`} review={review} />
+              <ReviewCard
+                key={`duplicate-${review.name}`}
+                review={review}
+              />
             ))}
           </div>
 
