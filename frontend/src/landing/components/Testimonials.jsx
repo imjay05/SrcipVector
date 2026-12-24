@@ -88,7 +88,7 @@ export default function Testimonials() {
           ScripVector virtual trading experience.
         </p>
 
-        <small>Illustrative sample feedback</small>
+        <small>Illustrative feedback</small>
       </div>
 
       <div className="feedback-marquee">
