@@ -15,29 +15,31 @@
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 20% 0%, #000 0%, transparent 70%);
   mask-image: radial-gradient(ellipse 80% 70% at 20% 0%, #000 0%, transparent 70%);
 }
+
 .ct-orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
   animation: ctDrift 18s ease-in-out infinite alternate;
 }
-.ct-orb-a { 
-  top: -120px; 
-  left: -80px; 
-  width: 360px; 
-  height: 360px; 
-  background: #1f5fd6; 
-  opacity: 0.35; 
+
+.ct-orb-a {
+  top: -120px;
+  left: -80px;
+  width: 360px;
+  height: 360px;
+  background: #1f5fd6;
+  opacity: 0.35;
 }
 
-.ct-orb-b { 
-  bottom: -140px; 
-  right: -80px; 
-  width: 320px; 
-  height: 320px; 
-  background: #2ea043; 
-  opacity: 0.2; 
-  animation-delay: -9s; 
+.ct-orb-b {
+  bottom: -140px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: #2ea043;
+  opacity: 0.2;
+  animation-delay: -9s;
 }
 
 @keyframes ctDrift {
@@ -45,17 +47,28 @@
   to { transform: translate(36px, 28px) scale(1.1); }
 }
 
-.ct-inner {
+/* Hero-like horizontal alignment */
+.ct .ct-inner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 56px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px clamp(24px, 3vw, 64px) 28px clamp(24px, 4.5vw, 88px);
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(30px, 4vw, 64px);
   align-items: center;
 }
 
-.ct-reveal { 
-  opacity: 0; 
+.ct-left {
+  min-width: 0;
+  width: 100%;
+}
+
+.ct-reveal {
+  opacity: 0;
 }
 
 .ct.in .ct-reveal {
@@ -65,16 +78,47 @@
 }
 
 @keyframes ctIn {
-  from { 
-    opacity: 0; 
-    transform: translateY(20px); 
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  to { 
-    opacity: 1; 
-    transform: none; 
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
+/* Contact form right-side entrance */
+.ct-right {
+  width: 100%;
+  min-width: 0;
+  justify-self: end;
+  padding: 32px;
+  box-sizing: border-box;
+  color: #1b2a4a;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes ctFormIn {
+  from {
+    opacity: 0;
+    transform: translateX(55px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ct.in .ct-right.ct-reveal {
+  opacity: 1;
+  animation: ctFormIn 0.85s cubic-bezier(.2, .8, .2, 1) backwards;
+  animation-delay: 180ms;
+}
+
+/* Heading */
 .ct-badge {
   display: inline-block;
   padding: 6px 14px;
@@ -94,8 +138,8 @@
   color: #fff;
 }
 
-.ct-title span { 
-  color: #56c271; 
+.ct-title span {
+  color: #56c271;
 }
 
 .ct-desc {
@@ -106,6 +150,7 @@
   color: #c5d2f0;
 }
 
+/* Email card */
 .ct-mail {
   display: flex;
   align-items: center;
@@ -132,13 +177,13 @@ a.ct-mail:hover {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }
 
-a.ct-mail:hover .lp-btn-green { 
-  background: #27903a; 
+a.ct-mail:hover .lp-btn-green {
+  background: #27903a;
 }
 
-a.ct-mail:focus-visible { 
-  outline: 3px solid rgba(123, 224, 143, 0.6); 
-  outline-offset: 3px; 
+a.ct-mail:focus-visible {
+  outline: 3px solid rgba(123, 224, 143, 0.6);
+  outline-offset: 3px;
 }
 
 .ct-mail-icon {
@@ -152,31 +197,32 @@ a.ct-mail:focus-visible {
   border-radius: 12px;
 }
 
-.ct-mail-icon svg { 
-  width: 22px; 
-  height: 22px; 
+.ct-mail-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
-.ct-mail-text { 
-  flex: 1; 
-  min-width: 0; 
+.ct-mail-text {
+  flex: 1;
+  min-width: 0;
 }
 
-.ct-mail-label { 
-  margin: 0; 
-  font-size: 1.05rem; 
-  font-weight: 700; 
-  color: #fff; 
+.ct-mail-label {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
 }
 
-.ct-mail .lp-btn { 
-  padding: 10px 22px; 
-  white-space: nowrap; 
+.ct-mail .lp-btn {
+  padding: 10px 22px;
+  white-space: nowrap;
 }
 
-.ct-topics { 
-  max-width: 480px; 
-  margin-top: 28px; 
+/* Topics */
+.ct-topics {
+  max-width: 480px;
+  margin-top: 28px;
 }
 
 .ct-topics-title {
@@ -196,10 +242,10 @@ a.ct-mail:focus-visible {
   color: #c5d2f0;
 }
 
-.ct-topics li { 
-  display: flex; 
+.ct-topics li {
+  display: flex;
   align-items: center;
-  gap: 12px; 
+  gap: 12px;
 }
 
 .ct-topics svg {
@@ -213,14 +259,7 @@ a.ct-mail:focus-visible {
   border-radius: 50%;
 }
 
-.ct-right {
-  padding: 32px;
-  color: #1b2a4a;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-}
-
+/* Form recipient */
 .ct-to {
   display: flex;
   flex-wrap: wrap;
@@ -232,22 +271,24 @@ a.ct-mail:focus-visible {
   background: #eef3ff;
   border-radius: 10px;
 }
-.ct-to span { 
-  color: #6b7794; 
+
+.ct-to span {
+  color: #6b7794;
 }
 
-.ct-to b { 
-  color: var(--navy); 
+.ct-to b {
+  color: var(--navy);
 }
 
-.ct-row { 
-  display: grid; 
-  grid-template-columns: 1fr 1fr; 
-  gap: 14px; 
+/* Form fields */
+.ct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
-.ct-field { 
-  margin-bottom: 14px; 
+.ct-field {
+  margin-bottom: 14px;
 }
 
 .ct-field label {
@@ -272,13 +313,13 @@ a.ct-mail:focus-visible {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.ct-field textarea { 
-  min-height: 130px; 
-  resize: vertical; 
+.ct-field textarea {
+  min-height: 130px;
+  resize: vertical;
 }
 
 .ct-field input::placeholder,
-.ct-field textarea::placeholder { 
+.ct-field textarea::placeholder {
   color: #a3adbf;
 }
 
@@ -289,6 +330,7 @@ a.ct-mail:focus-visible {
   box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.15);
 }
 
+/* Submit button */
 .ct-submit {
   display: inline-flex;
   align-items: center;
@@ -308,38 +350,45 @@ a.ct-mail:focus-visible {
   transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
-.ct-submit:hover { 
-  background: #27903a; 
-  transform: translateY(-1px); 
-  box-shadow: 0 10px 22px rgba(46, 160, 67, 0.35); 
+.ct-submit:hover {
+  background: #27903a;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(46, 160, 67, 0.35);
 }
 
-.ct-submit:active { 
-  transform: none; 
+.ct-submit:active {
+  transform: none;
 }
 
-.ct-submit:focus-visible { 
-  outline: 3px solid rgba(31, 95, 214, 0.4); 
-  outline-offset: 2px; 
+.ct-submit:focus-visible {
+  outline: 3px solid rgba(31, 95, 214, 0.4);
+  outline-offset: 2px;
 }
 
-.ct-success { 
-  padding: 18px 4px; 
-  text-align: center; 
+.ct-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.ct-success h3 { 
-  margin: 18px 0 8px; 
-  font-size: 1.4rem; 
-  color: var(--navy); 
+/* Success message */
+.ct-success {
+  padding: 18px 4px;
+  text-align: center;
 }
 
-.ct-success p { 
-  max-width: 380px; 
-  margin: 0 auto 22px; 
-  font-size: 0.95rem; 
-  line-height: 1.6; 
-  color: #5b6784; 
+.ct-success h3 {
+  margin: 18px 0 8px;
+  font-size: 1.4rem;
+  color: var(--navy);
+}
+
+.ct-success p {
+  max-width: 380px;
+  margin: 0 auto 22px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #5b6784;
 }
 
 .ct-success-icon {
@@ -354,9 +403,9 @@ a.ct-mail:focus-visible {
   animation: ctPop 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
 
-.ct-success-icon svg { 
-  width: 32px; 
-  height: 32px; 
+.ct-success-icon svg {
+  width: 32px;
+  height: 32px;
 }
 
 .ct-success-icon path {
@@ -365,90 +414,31 @@ a.ct-mail:focus-visible {
   animation: ctCheck 0.5s 0.25s ease forwards;
 }
 
-@keyframes ctPop { from 
-  { 
-    transform: scale(0.4); 
-    opacity: 0; 
-  } 
-  to { 
-    transform: none; 
-    opacity: 1; 
-  } 
-}
-
-@keyframes ctCheck { 
-  to { 
-    stroke-dashoffset: 0; 
-  } 
-}
-
-.ct-success-actions { 
-  display: flex; 
-  flex-wrap: wrap; 
-  justify-content: center; 
-  gap: 10px; 
-}
-
-@media (max-width: 920px) {
-  .ct-inner { 
-    grid-template-columns: 1fr; 
-    gap: 40px; 
+@keyframes ctPop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
   }
-  .ct-desc,
-  .ct-mail,
-  .ct-topics {
-    max-width: none; 
+  to {
+    transform: none;
+    opacity: 1;
   }
 }
 
-@media (max-width: 480px) {
-  .ct-mail { 
-    flex-wrap: wrap; 
-  }
-  .ct-mail-text { 
-    flex-basis: calc(100% - 64px); 
-  }
-  .ct-mail .lp-btn { 
-    width: 100%; 
+@keyframes ctCheck {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
-@media (max-width: 620px) {
-  .ct { 
-    padding: 64px 0; 
-  }
-  .ct-right { 
-    padding: 22px 18px; 
-  }
-  .ct-row { 
-    grid-template-columns: 1fr;
-    gap: 0; 
-  }
-  .ct-orb { 
-    opacity: 0.2; 
-  }
+.ct-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ct-orb { 
-    animation: none; 
-  }
-  .ct-reveal { 
-    opacity: 1; 
-  }
-  .ct.in .ct-reveal { 
-    animation: none; 
-  }
-  .ct-success-icon,
-  .ct-success-icon path { 
-    animation: none; 
-    stroke-dashoffset: 0; 
-  }
-  .ct-submit, .ct-field input, .ct-field textarea { 
-    transition: none; 
-  }
-}
-
+/* Spam trap */
 .ct-trap {
   position: absolute;
   left: -9999px;
@@ -457,6 +447,7 @@ a.ct-mail:focus-visible {
   opacity: 0;
 }
 
+/* Errors */
 .ct-error {
   margin: 0 0 14px;
   padding: 10px 12px;
@@ -466,8 +457,86 @@ a.ct-mail:focus-visible {
   border-radius: 8px;
 }
 
-.ct-submit:disabled { 
-  opacity: 0.65; 
-  cursor: not-allowed; 
-  transform: none; 
+/* Tablet */
+@media (max-width: 920px) {
+  .ct .ct-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 36px 24px;
+  }
+
+  .ct-desc,
+  .ct-mail,
+  .ct-topics {
+    max-width: none;
+  }
+
+  .ct-right {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .ct-mail {
+    flex-wrap: wrap;
+  }
+  .ct-mail-text {
+    flex-basis: calc(100% - 64px);
+  }
+  .ct-mail .lp-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 620px) {
+  .ct {
+    padding: 64px 0;
+  }
+  .ct .ct-inner {
+    padding: 28px 16px;
+    gap: 32px;
+  }
+  .ct-right {
+    padding: 22px 18px;
+  }
+  .ct-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ct-orb {
+    opacity: 0.2;
+  }
+  .ct.in .ct-right.ct-reveal {
+    animation-duration: 0.7s;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ct-orb {
+    animation: none;
+  }
+  .ct-reveal {
+    opacity: 1;
+  }
+  .ct.in .ct-reveal {
+    animation: none;
+  }
+  .ct.in .ct-right.ct-reveal {
+    animation: none;
+    opacity: 1;
+  }
+  .ct-success-icon,
+  .ct-success-icon path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .ct-submit,
+  .ct-field input,
+  .ct-field textarea {
+    transition: none;
+  }
 }
