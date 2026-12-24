@@ -1,35 +1,41 @@
 import "../styles/testimonials.css";
 
+
 const REVIEWS = [
   {
-    name: "Daniel Carter",
+    name: "Aarav Mehta",
     role: "Engineering Student",
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
-    comment: "ScripVector is an amazing platform to learn trading. The dashboard is super clean and easy to use!"
+    image: "/avatars/aarav-mehta.png",
+    comment:
+      "ScripVector makes learning the stock market so simple. The dashboard is clean and super intuitive!"
   },
   {
-    name: "Emily Roberts",
+    name: "Ananya Sharma",
     role: "Beginner Trader",
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
-    comment: "I love the stock comparison feature. It helps me understand market trends effortlessly."
+    image: "/avatars/ananya-sharma.png",
+    comment:
+      "I love the stock comparison feature. It helps me understand market trends easily."
   },
   {
-    name: "Michael Anderson",
+    name: "Rohan Kapoor",
     role: "Software Developer",
-    image: "https://randomuser.me/api/portraits/men/46.jpg",
-    comment: "The virtual wallet and order history make practice so simple. Great experience!"
+    image: "/avatars/rohan-kapoor.png",
+    comment:
+      "The virtual wallet and order history make practice so simple. Great platform!"
   },
   {
-    name: "Sophia Martinez",
+    name: "Priya Desai",
     role: "Technology Enthusiast",
-    image: "https://randomuser.me/api/portraits/women/68.jpg",
-    comment: "A perfect platform for understanding the stock market without risking real money."
+    image: "/avatars/priya-desai.png",
+    comment:
+      "A perfect platform for understanding the NSE market without any risk."
   },
   {
-    name: "James Wilson",
+    name: "Arjun Malhotra",
     role: "Market Learner",
-    image: "https://randomuser.me/api/portraits/men/75.jpg",
-    comment: "The interface is beautiful and the features are really useful for beginners like me."
+    image: "/avatars/arjun-malhotra.png",
+    comment:
+      "The interface is beautiful and the features are really useful for beginners like me."
   }
 ];
 
