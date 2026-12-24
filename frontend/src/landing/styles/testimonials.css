@@ -1,239 +1,192 @@
-.ts {
-  position: relative;
+.feedback-section {
+  width: 100%;
+  padding: 85px 0 95px;
   overflow: hidden;
-  padding: 95px 0 100px;
   background:
-    radial-gradient(
-      circle at 10% 50%,
-      rgba(31, 95, 214, 0.16),
-      transparent 35%
-    ),
-    linear-gradient(135deg, #071735, #0b2047 55%, #071735);
+    radial-gradient(ellipse at 50% 0%, #12346a 0%, transparent 65%),
+    linear-gradient(135deg, #071735, #0b2047, #071735);
 }
 
-.ts-container {
-  position: relative;
-  width: min(1100px, calc(100% - 40px));
-  margin: 0 auto;
-}
-
-.ts-heading {
+.feedback-heading {
   text-align: center;
-  max-width: 650px;
+  max-width: 750px;
   margin: 0 auto 45px;
+  padding: 0 20px;
 }
 
-.ts-eyebrow {
-  display: inline-block;
-  color: #65dc85;
-  font-size: 0.75rem;
+.feedback-heading > span {
+  color: #5be37d;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 2px;
-  margin-bottom: 13px;
 }
 
-.ts-heading h2 {
-  margin: 0 0 14px;
+.feedback-heading h2 {
   color: #fff;
   font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 13px 0;
   font-weight: 800;
 }
 
-.ts-heading h2 span {
+.feedback-heading h2 strong {
   color: #5be37d;
 }
 
-.ts-heading p {
-  margin: 0;
-  color: #bdcbe6;
+.feedback-heading p {
+  color: #b8c8e5;
+  font-size: 0.96rem;
   line-height: 1.7;
-  font-size: 0.95rem;
 }
 
-.ts-demo-label {
+.feedback-heading small {
   display: inline-block;
-  margin-top: 14px;
-  color: #a9c5ff;
+  margin-top: 8px;
+  color: #83a9df;
   font-size: 0.76rem;
 }
 
-.ts-slider {
-  max-width: 760px;
-  margin: auto;
-}
-
-.ts-window {
+.feedback-marquee {
+  width: 100%;
   overflow: hidden;
-  border-radius: 18px;
-}
-
-.ts-track {
-  display: flex;
-  transition: transform 0.65s cubic-bezier(.22,.61,.36,1);
-}
-
-.ts-card {
   position: relative;
-  flex: 0 0 100%;
+}
+
+.feedback-track {
+  display: flex;
+  width: max-content;
+  animation: feedbackScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.feedback-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.feedback-card {
+  position: relative;
+  flex: 0 0 320px;
+  min-height: 245px;
   box-sizing: border-box;
-  padding: 38px 42px;
-  min-height: 290px;
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 18px;
+  padding: 25px;
+  overflow: hidden;
+
   background: linear-gradient(
     145deg,
-    rgba(255,255,255,0.11),
-    rgba(255,255,255,0.045)
+    rgba(30, 86, 160, 0.48),
+    rgba(12, 35, 75, 0.88)
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(91, 150, 230, 0.3);
+  border-radius: 17px;
+
+  transition: border-color 0.3s, transform 0.3s;
 }
 
-.ts-stars {
-  color: #ffc857;
-  font-size: 1.15rem;
-  letter-spacing: 4px;
+.feedback-card:hover {
+  border-color: #5be37d;
+  transform: translateY(-5px);
 }
 
-.ts-quote {
-  position: absolute;
-  right: 38px;
-  top: 24px;
-  color: rgba(91,227,125,0.22);
-  font-size: 6rem;
-  font-family: Georgia, serif;
-  line-height: 1;
-}
-
-.ts-comment {
-  position: relative;
-  z-index: 1;
-  max-width: 620px;
-  min-height: 90px;
-  margin: 28px 0;
-  color: #e0e9fb;
-  font-size: 1.05rem;
-  line-height: 1.8;
-}
-
-.ts-user {
+.feedback-user {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,0.12);
 }
 
-.ts-user img {
-  width: 52px;
-  height: 52px;
+.feedback-user img {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
   object-fit: cover;
-  border-radius: 50%;
   border: 2px solid #5be37d;
-  background: #1f5fd6;
+  flex-shrink: 0;
 }
 
-.ts-user h3 {
-  margin: 0 0 5px;
+.feedback-user-info h3 {
   color: #fff;
-  font-size: 0.98rem;
+  font-size: 1rem;
+  margin: 0 0 6px;
 }
 
-.ts-user div span {
-  color: #aabbd9;
-  font-size: 0.8rem;
+.feedback-user-info span {
+  color: #b6c9e9;
+  font-size: 0.82rem;
 }
 
-.ts-check {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  margin-left: auto;
-  border-radius: 50%;
-  color: #5be37d;
-  background: rgba(91,227,125,0.13);
+.feedback-stars {
+  color: #ffc83d;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  margin-top: 18px;
 }
 
-.ts-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 22px;
-  margin-top: 28px;
+.feedback-comment {
+  color: #e0e9f8;
+  font-size: 0.91rem;
+  line-height: 1.7;
+  margin-top: 13px;
+  max-width: 280px;
 }
 
-.ts-arrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: 0.2s ease;
+.feedback-quote {
+  position: absolute;
+  right: 18px;
+  top: 5px;
+  font-family: Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: bold;
+  color: rgba(111, 167, 245, 0.35);
 }
 
-.ts-arrow:hover {
-  background: #2ea043;
-  border-color: #2ea043;
-  transform: translateY(-2px);
+@keyframes feedbackScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.ts-dots {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.ts-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.3);
-  cursor: pointer;
-  transition: width 0.3s, background 0.3s;
-}
-
-.ts-dot.active {
-  width: 25px;
-  background: #5be37d;
+.feedback-marquee:hover .feedback-track {
+  animation-play-state: paused;
 }
 
 @media (max-width: 600px) {
-  .ts {
-    padding: 70px 0;
+  .feedback-section {
+    padding: 65px 0;
   }
 
-  .ts-container {
-    width: calc(100% - 30px);
+  .feedback-heading {
+    margin-bottom: 32px;
   }
 
-  .ts-card {
-    min-height: 310px;
-    padding: 28px 23px;
+  .feedback-card {
+    flex-basis: 280px;
+    min-height: 245px;
+    padding: 22px;
   }
 
-  .ts-comment {
-    font-size: 0.94rem;
-    min-height: 115px;
+  .feedback-user img {
+    width: 54px;
+    height: 54px;
   }
 
-  .ts-quote {
-    right: 20px;
-    top: 20px;
+  .feedback-group {
+    gap: 15px;
+    padding-right: 15px;
+  }
+
+  .feedback-track {
+    animation-duration: 32s;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ts-track,
-  .ts-arrow,
-  .ts-dot {
-    transition: none;
+  .feedback-track {
+    animation: none;
   }
 }
