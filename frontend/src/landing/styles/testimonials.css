@@ -1,0 +1,239 @@
+.ts {
+  position: relative;
+  overflow: hidden;
+  padding: 95px 0 100px;
+  background:
+    radial-gradient(
+      circle at 10% 50%,
+      rgba(31, 95, 214, 0.16),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #071735, #0b2047 55%, #071735);
+}
+
+.ts-container {
+  position: relative;
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.ts-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.ts-eyebrow {
+  display: inline-block;
+  color: #65dc85;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+.ts-heading h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+}
+
+.ts-heading h2 span {
+  color: #5be37d;
+}
+
+.ts-heading p {
+  margin: 0;
+  color: #bdcbe6;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.ts-demo-label {
+  display: inline-block;
+  margin-top: 14px;
+  color: #a9c5ff;
+  font-size: 0.76rem;
+}
+
+.ts-slider {
+  max-width: 760px;
+  margin: auto;
+}
+
+.ts-window {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.ts-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(.22,.61,.36,1);
+}
+
+.ts-card {
+  position: relative;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 38px 42px;
+  min-height: 290px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.11),
+    rgba(255,255,255,0.045)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ts-stars {
+  color: #ffc857;
+  font-size: 1.15rem;
+  letter-spacing: 4px;
+}
+
+.ts-quote {
+  position: absolute;
+  right: 38px;
+  top: 24px;
+  color: rgba(91,227,125,0.22);
+  font-size: 6rem;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.ts-comment {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  min-height: 90px;
+  margin: 28px 0;
+  color: #e0e9fb;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.ts-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.ts-user img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #5be37d;
+  background: #1f5fd6;
+}
+
+.ts-user h3 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 0.98rem;
+}
+
+.ts-user div span {
+  color: #aabbd9;
+  font-size: 0.8rem;
+}
+
+.ts-check {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: #5be37d;
+  background: rgba(91,227,125,0.13);
+}
+
+.ts-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.ts-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ts-arrow:hover {
+  background: #2ea043;
+  border-color: #2ea043;
+  transform: translateY(-2px);
+}
+
+.ts-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ts-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.ts-dot.active {
+  width: 25px;
+  background: #5be37d;
+}
+
+@media (max-width: 600px) {
+  .ts {
+    padding: 70px 0;
+  }
+
+  .ts-container {
+    width: calc(100% - 30px);
+  }
+
+  .ts-card {
+    min-height: 310px;
+    padding: 28px 23px;
+  }
+
+  .ts-comment {
+    font-size: 0.94rem;
+    min-height: 115px;
+  }
+
+  .ts-quote {
+    right: 20px;
+    top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-track,
+  .ts-arrow,
+  .ts-dot {
+    transition: none;
+  }
+}
